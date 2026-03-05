@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezwan Qaderi — Trustmary Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #111720;
+    --border: #1e2a3a;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #7cfc8a;
+    --text: #e8f0f7;
+    --muted: #6b7c93;
+    --card: #141d2b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 0 4rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .hero-tag span {
+    display: inline-block;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s ease forwards;
+  }
+
+  h1 .line1 { display: block; color: var(--text); }
+  h1 .line2 { 
+    display: block; 
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s ease forwards;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s ease forwards;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s ease forwards;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    animation: scrollLine 2s 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { width: 40px; opacity: 0.4; }
+    50% { width: 70px; opacity: 1; }
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Q&A SECTION ── */
+  .qa-block {
+    margin-bottom: 3.5rem;
+  }
+
+  .qa-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .qa-question .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    opacity: 0.6;
+    padding-top: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .qa-answer {
+    font-size: 1rem;
+    color: #c5d3e0;
+    line-height: 1.8;
+    padding-left: 2.2rem;
+  }
+
+  .qa-answer p + p { margin-top: 1rem; }
+
+  .qa-answer strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .inline-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--accent);
+    padding: 0.1rem 0.45rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .inline-tag.orange {
+    background: rgba(255,107,53,0.08);
+    border-color: rgba(255,107,53,0.2);
+    color: var(--accent2);
+  }
+
+  .inline-tag.green {
+    background: rgba(124,252,138,0.08);
+    border-color: rgba(124,252,138,0.2);
+    color: var(--accent3);
+  }
+
+  /* ── EXPERIENCE CARDS ── */
+  .exp-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.8rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    transition: border-color 0.2s;
+    border-radius: 2px;
+  }
+
+  .exp-card:hover { border-color: rgba(0,229,255,0.3); }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .exp-card:hover::before { opacity: 1; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-role {
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: #a0b0c0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    opacity: 0.6;
+    font-size: 0.7rem;
+    top: 0.25rem;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 0.5rem;
+  }
+
+  .skill-cell {
+    background: var(--card);
+    padding: 1.2rem 1.4rem;
+    transition: background 0.2s;
+  }
+
+  .skill-cell:hover { background: var(--surface); }
+
+  .skill-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-items {
+    font-size: 0.88rem;
+    color: #a0b0c0;
+    line-height: 1.5;
+  }
+
+  /* ── CONTACT ── */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .contact-value {
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+
+  .contact-value a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,229,255,0.3);
+    transition: border-color 0.2s;
+  }
+  .contact-value a:hover { border-color: var(--accent); }
+
+  /* ── FOOTER NOTE ── */
+  .footer-note {
+    padding: 2rem 0 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-note p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HIGHLIGHT QUOTE ── */
+  .big-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    background: rgba(0,229,255,0.04);
+    margin: 2rem 0;
+    line-height: 1.5;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding-top: 4rem; }
+    h1 { font-size: 3rem; }
+    .contact-row { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-tag"><span>// Application · Product Engineer · March 2026</span></p>
+    <h1>
+      <span class="line1">Rezwan</span>
+      <span class="line2">Qaderi</span>
+    </h1>
+    <p class="hero-sub">
+      I build <strong>fast, user-focused SaaS interfaces</strong> that solve real problems.
+      5+ years in React, TypeScript & Node.js.
+      Applying to <strong>Trustmary</strong> — because the mission actually matters.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:ahmadrezwanqaderi@gmail.com" class="btn btn-primary">ahmadrezwanqaderi@gmail.com</a>
+      <a href="https://github.com/Rezwan00" target="_blank" class="btn btn-ghost">github.com/Rezwan00</a>
+    </div>
+    <p class="hero-scroll">scroll to read</p>
+  </div>
+</section>
+
+<!-- ── THE THREE QUESTIONS ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Application Q&A</p>
+    <h2 class="reveal">You asked three questions.<br>Here are my honest answers.</h2>
+
+    <div class="qa-block reveal">
+      <div class="qa-question">
+        <span class="q-num">01 /</span>
+        How do you currently use AI in your work?
+      </div>
+      <div class="qa-answer">
+        <p>AI is a core part of my workflow — not a novelty I reach for occasionally. I use <span class="inline-tag">Cursor</span> and <span class="inline-tag">Claude Code</span> for day-to-day feature development: I write prompts, review diffs critically, and stay in control of architecture decisions while shipping noticeably faster.</p>
+        <p>I use <span class="inline-tag orange">ChatGPT / Claude</span> for algorithm research, exploring unfamiliar APIs, and untangling complex async patterns. I also lean on AI for code review — it catches accessibility gaps and performance anti-patterns that are easy to miss in a fast sprint.</p>
+        <p>The piece most relevant to Trustmary: I've been doing <strong>prompt engineering for structured data output</strong> — exactly the kind of work that powers AI-optimized profiles and automated content generation. I find it genuinely interesting to figure out how to make content readable by both humans and LLMs.</p>
+        <p>I stay at the forefront because I want to, not because someone told me to.</p>
+      </div>
+    </div>
+
+    <div class="qa-block reveal">
+      <div class="qa-question">
+        <span class="q-num">02 /</span>
+        What gets you genuinely excited?
+      </div>
+      <div class="qa-answer">
+        <p>The shift happening in search right now. The fact that <strong>only 1.2% of businesses show up in AI search</strong> compared to 35% in Google — that's a massive, unsolved problem, and Trustmary is one of the only companies I've seen actually building toward a real solution rather than just talking about it.</p>
+        <p>I'm genuinely excited by <span class="inline-tag green">structured data and schema markup</span> as a competitive moat — I've worked with JSON-LD and semantic HTML at a level where I understand why it matters for discoverability, and I find the intersection of that with AI-era search fascinating.</p>
+        <p>I also get excited by <strong>fast, small teams</strong> where every engineer has actual influence over what gets built. A 5-person dev team where you work directly with founders is the environment where I do my best work.</p>
+      </div>
+    </div>
+
+    <div class="qa-block reveal">
+      <div class="qa-question">
+        <span class="q-num">03 /</span>
+        What working model are you used to in software development?
+      </div>
+      <div class="qa-answer">
+        <p>Agile, fast sprints, close collaboration with product and design. At Lightning Chart I worked remote with a small team where everyone owned their delivery end-to-end — from Figma handoff to CI/CD in GitLab. That kind of full-cycle ownership suits me well.</p>
+        <p>I'm used to <span class="inline-tag">async-first</span> communication, honest retrospectives, and an expectation that you raise issues early rather than silently. Flat team culture with direct access to decision-makers is something I actively seek out — not something I have to adjust to.</p>
+        <p>I prefer moving fast and iterating over long planning cycles. That said, I take quality seriously: accessibility, performance, and clean architecture aren't things I cut when timelines get tight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIG QUOTE ── -->
+<div class="container reveal">
+  <div class="big-quote">
+    "Trustmary is doing something I'd want to build regardless of who was hiring — making the internet more honest about customer experience, and making authentic feedback the key to AI visibility. That's the kind of mission I want to be close to."
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Background</p>
+    <h2 class="reveal">5+ years building<br>SaaS products people rely on.</h2>
+
+    <div style="margin-top:2rem;">
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <span class="exp-company">Lightning Chart</span>
+          <span class="exp-period">2024 – Feb 2026 · Kuopio, Remote</span>
+        </div>
+        <div class="exp-role">Frontend Engineer — React / TypeScript / Node.js</div>
+        <ul class="exp-bullets">
+          <li>Architected real-time data visualization dashboards handling millions of data points — directly relevant to Trustmary's review metrics and AI visibility reporting tools</li>
+          <li>Drove measurable Core Web Vitals improvements via lazy loading, memoization, and code splitting</li>
+          <li>Translated Figma prototypes to pixel-perfect, accessible production UIs in tight Agile sprints</li>
+          <li>Enforced WCAG 2.1 AA compliance, improving SEO-relevant accessibility signals across the component library</li>
+          <li>Owned CI/CD pipelines in GitLab from branch to production; built on AWS Lambda and S3</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <span class="exp-company">Philandure Sdn Bhd</span>
+          <span class="exp-period">2021 – 2023 · Malaysia</span>
+        </div>
+        <div class="exp-role">Frontend Developer — React / TypeScript</div>
+        <ul class="exp-bullets">
+          <li>Built and maintained a reusable React + TypeScript component library across multiple product surfaces</li>
+          <li>Integrated frontend with RESTful backend APIs in production, owning end-to-end feature delivery</li>
+          <li>Applied semantic HTML and ARIA patterns that improved both accessibility scores and organic search indexing</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <span class="exp-company">Xorbix Technologies</span>
+          <span class="exp-period">2019 – 2021 · USA, Remote</span>
+        </div>
+        <div class="exp-role">Web Developer — SEO, Performance & Structured Data</div>
+        <ul class="exp-bullets">
+          <li>Implemented schema markup and JSON-LD structured data — the exact signals that drive AI search visibility, which is core to Trustmary's value proposition</li>
+          <li>Applied caching, asset minification, and CDN strategies to achieve high Lighthouse performance scores</li>
+          <li>Built mobile-first, cross-browser UIs and integrated third-party APIs (CRMs, marketing tools)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Stack</p>
+    <h2 class="reveal">What I work with.</h2>
+    <div class="skills-grid reveal" style="margin-top:1.5rem;">
+      <div class="skill-cell">
+        <div class="skill-label">Frontend</div>
+        <div class="skill-items">React, TypeScript, JavaScript ES2022+, HTML5, CSS3</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-label">Backend</div>
+        <div class="skill-items">Node.js, REST APIs, PHP — fullstack feature delivery</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-label">Cloud / Infra</div>
+        <div class="skill-items">AWS (Lambda, S3, CDK, RDS), GitLab CI/CD, Git</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-label">AI & Tools</div>
+        <div class="skill-items">Claude Code, Cursor, ChatGPT — daily workflow</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-label">SEO & Performance</div>
+        <div class="skill-items">Schema markup, JSON-LD, Core Web Vitals, Lighthouse</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-label">Design</div>
+        <div class="skill-items">Figma, Adobe XD — prototype to production</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Let's talk</p>
+    <h2 class="reveal">Ready to start<br>as soon as possible.</h2>
+    <p class="reveal" style="color:var(--muted); margin-top:0.5rem; font-size:0.95rem;">
+      Continuous A Permit (Finland) — no sponsorship needed, based in Helsinki.
+    </p>
+    <div class="contact-row reveal">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:ahmadrezwanqaderi@gmail.com">ahmadrezwanqaderi@gmail.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value"><a href="tel:+358414822814">0414 822 814</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value"><a href="https://github.com/Rezwan00" target="_blank">github.com/Rezwan00</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Portfolio</span>
+        <span class="contact-value"><a href="https://rezwan00.github.io/Portfolio-Rezwan/" target="_blank">rezwan00.github.io/Portfolio-Rezwan</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value"><a href="https://linkedin.com/in/ahmad-rezwan-qaderi-356487189" target="_blank">linkedin.com/in/ahmad-rezwan-qaderi</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note container reveal">
+  <p>// Built as a vibe-coded application · March 2026</p>
+  <p>Rezwan Qaderi · Helsinki, Finland</p>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
